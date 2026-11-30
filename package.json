@@ -1,7 +1,7 @@
 {
 	"name": "@alpha/ui",
 	"private": true,
-	"version": "0.2.9",
+	"version": "0.2.10",
 	"description": "Shared Alpha design system: tokens, icons, shell chrome, sheets",
 	"type": "module",
 	"exports": {
@@ -48,6 +48,8 @@
 		"./nav-png.js": "./src/lib/nav-png.js",
 		"./icons/BaseIcon.svelte": "./src/lib/icons/BaseIcon.svelte",
 		"./icons/Pen.svelte": "./src/lib/icons/Pen.svelte",
+		"./icons/Copy.svelte": "./src/lib/icons/Copy.svelte",
+		"./icons/Send.svelte": "./src/lib/icons/Send.svelte",
 		"./icons/Trash.svelte": "./src/lib/icons/Trash.svelte",
 		"./icons/Archive.svelte": "./src/lib/icons/Archive.svelte",
 		"./archive-path.js": "./src/lib/archive-path.js",
