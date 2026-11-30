@@ -1232,14 +1232,7 @@
 										aria-haspopup="listbox"
 										onclick={() => (filterOpen = !filterOpen)}
 									>
-										<svg class="chrome-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-											<path
-												d="M2.5 4h11M4.5 8h7M6.5 12h3"
-												stroke="currentColor"
-												stroke-width="1.5"
-												stroke-linecap="round"
-											/>
-										</svg>
+										<span class="chrome-ico"><NavIcon name="filter" size={16} /></span>
 									</button>
 									{#if filterOpen}
 										<button

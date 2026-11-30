@@ -247,6 +247,15 @@
 				stroke-linejoin="round"
 			/>
 		</svg>
+	{:else if name === 'filter'}
+		<!-- Same glyph as list-top filter in UiShell — 16 slot, --icon-stroke -->
+		<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+			<path
+				d="M2.5 4h11M4.5 8h7M6.5 12h3"
+				stroke="currentColor"
+				stroke-linecap="round"
+			/>
+		</svg>
 	{:else if name === 'menu'}
 		<!-- alpha-ui/icons/menu.svg in a 16 slot so chrome-ico matches filter/plus optical size -->
 		<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
