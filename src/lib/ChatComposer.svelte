@@ -282,8 +282,9 @@
 	}
 
 	.side-btn.send {
-		background: var(--gradient-accent-1);
+		background: var(--gradient-accent-1, var(--accent-1, var(--ink)));
 		color: #fff;
+		box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent);
 	}
 
 	.composer-field {
