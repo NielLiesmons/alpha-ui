@@ -69,9 +69,9 @@
 			{#if trailing}
 				{@render trailing()}
 			{:else if canSend || demo}
-				<span class="side-btn send" aria-hidden="true">
+				<span class="side-btn send" class:send-arrow={send === 'arrow'} aria-hidden="true">
 					{#if send === 'arrow'}
-						<Send size={14} />
+						<span class="send-ico"><Send size={17} /></span>
 					{:else}
 						<svg width="14" height="15" viewBox="0 0 112 122" fill="currentColor" aria-hidden="true">
 							<path
@@ -285,6 +285,35 @@
 		background: var(--gradient-accent-1, var(--accent-1, var(--ink)));
 		color: #fff;
 		box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent);
+		transition: transform 0.15s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+	}
+
+	.side-btn.send.send-arrow {
+		box-shadow: none;
+	}
+
+	.side-btn.send.send-arrow:hover {
+		transform: scale(1.06);
+	}
+
+	.side-btn.send.send-arrow:active {
+		transform: scale(1.1);
+	}
+
+	@media (max-width: 767px) {
+		.side-btn.send.send-arrow:hover {
+			transform: scale(1.1);
+		}
+
+		.side-btn.send.send-arrow:active {
+			transform: scale(1.22);
+		}
+	}
+
+	.side-btn.send .send-ico {
+		display: inline-flex;
+		padding-bottom: 1px;
+		line-height: 0;
 	}
 
 	.composer-field {
