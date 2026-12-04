@@ -129,10 +129,10 @@
 	}
 
 	.alpha-btn.glass {
-		/* Quieter than primary — --glass-btn-fill, not --glass-cta-fill */
+		/* Secondary glass — --glass-btn-fill (light = white-ish; dark = quiet fg wash) */
 		--btn-glass-fill: var(
 			--glass-btn-fill,
-			color-mix(in srgb, var(--fg, var(--ink)) 8%, transparent)
+			color-mix(in srgb, var(--fg, var(--ink)) 10%, transparent)
 		);
 		/* Solid color-mix in padding-box layer is dropped by WebKit — duplicate stop gradient. */
 		background:
