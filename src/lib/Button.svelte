@@ -129,10 +129,10 @@
 	}
 
 	.alpha-btn.glass {
-		/* Fill must read on photo heroes; shine stroke stays the Team glass edge. */
+		/* Quieter than primary — --glass-btn-fill, not --glass-cta-fill */
 		--btn-glass-fill: var(
-			--glass-cta-fill,
-			color-mix(in srgb, var(--fg, var(--ink)) 10%, transparent)
+			--glass-btn-fill,
+			color-mix(in srgb, var(--fg, var(--ink)) 8%, transparent)
 		);
 		/* Solid color-mix in padding-box layer is dropped by WebKit — duplicate stop gradient. */
 		background:
