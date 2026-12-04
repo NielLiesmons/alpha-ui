@@ -400,15 +400,20 @@
 /*
  * Force theme on a subtree
  * ------------------------
- * Wrap chrome in [data-force-theme='dark'] / .theme-dark (or light / .theme-light)
+ * Wrap chrome in data-force-theme='dark' / .theme-dark (or light / .theme-light)
  * to lock glass controls to that pole’s literal token values. Independent of page
- * :root theme and .on-media inheritance — uses raw poles (#121212 / #f8f8f8), not
- * var(--fg)/var(--bg) chains that can still resolve to the site theme.
+ * :root theme — uses raw poles (#121212 / #f8f8f8), not var(--fg)/var(--bg) chains
+ * that can still resolve to the site theme.
+ *
+ * Selectors are `html …` so they beat site `.on-media` (same specificity otherwise,
+ * later in app.css) when both land on one node.
  *
  * Example: pub-modal close → <span data-force-theme="dark">…ChromeActionButton…</span>
+ * Pair with an opaque --bg underlay when the control also uses backdrop-filter over
+ * a light sheet (blur samples the underlay, not the page).
  */
-[data-force-theme='dark'],
-.theme-dark {
+html [data-force-theme='dark'],
+html .theme-dark {
 	/* Poles = dark-raw canvas + bg-raw ink (literals — do not reference --*-raw here) */
 	--bg: #121212;
 	--fg: #f8f8f8;
@@ -476,8 +481,8 @@
 	color-scheme: dark;
 }
 
-[data-force-theme='light'],
-.theme-light {
+html [data-force-theme='light'],
+html .theme-light {
 	/* Poles = bg-raw canvas + fg-raw ink (literals) */
 	--bg: #f8f8f8;
 	--fg: #000000;
