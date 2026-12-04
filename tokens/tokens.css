@@ -126,10 +126,13 @@
 		color-mix(in srgb, var(--fg) 8%, transparent) 55%,
 		color-mix(in srgb, var(--fg) 28%, transparent) 100%
 	);
-	/* Chat / comment bottom bars — same glass@72% + blur; fill a touch lighter than --lift (6%→9%) */
+	/*
+	 * Chat / comment composers + scroll FAB — contrasted frosted lift off the page.
+	 * Not --glass-cta-fill (white-trending); slightly stronger than --lift for legibility.
+	 */
 	--composer-bg: color-mix(
 		in srgb,
-		color-mix(in srgb, color-mix(in srgb, var(--fg) 9%, var(--bg)) 66%, transparent) 72%,
+		color-mix(in srgb, color-mix(in srgb, var(--fg) 9%, var(--bg)) 66%, transparent) 76%,
 		transparent
 	);
 	--nav-selected: var(--glass);
@@ -244,7 +247,7 @@
 	);
 	--composer-bg: color-mix(
 		in srgb,
-		color-mix(in srgb, color-mix(in srgb, var(--fg) 9%, var(--bg)) 66%, transparent) 72%,
+		color-mix(in srgb, color-mix(in srgb, var(--fg) 9%, var(--bg)) 66%, transparent) 76%,
 		transparent
 	);
 	--nav-selected: var(--glass);
@@ -320,7 +323,7 @@
 	);
 	--composer-bg: color-mix(
 		in srgb,
-		color-mix(in srgb, color-mix(in srgb, #ffffff 9%, var(--bg)) 66%, transparent) 72%,
+		color-mix(in srgb, color-mix(in srgb, var(--fg) 11%, var(--bg)) 66%, transparent) 76%,
 		transparent
 	);
 	--nav-selected: var(--glass);
