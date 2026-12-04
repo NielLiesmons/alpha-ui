@@ -57,6 +57,8 @@
 	--button-active-scale: 0.97;
 	--button-shine-size: 100px;
 	--button-shine-blur: 20px;
+	/* Follow-circle strength on hover (light theme softens this) */
+	--button-shine-opacity: 1;
 
 	/* Semantic aliases */
 	--accent: var(--accent-1);
@@ -291,6 +293,8 @@
 	--black: var(--bg);
 	--nav-plus-bg: color-mix(in srgb, var(--fg) 3.5%, transparent);
 	--nav-plus-fg: color-mix(in srgb, var(--fg) 48%, transparent);
+	/* Restore strong follow after light theme softens it */
+	--button-shine-opacity: 1;
 	color-scheme: dark;
 }
 
@@ -363,10 +367,9 @@
 	--shadow-strong: color-mix(in srgb, var(--fg-raw) 22%, transparent);
 	/* Light primary = same glass fill + shine stack as chrome CTAs */
 	--button-primary-bg: linear-gradient(var(--glass-cta-fill), var(--glass-cta-fill));
-	--button-primary-bg-hover: linear-gradient(
-		color-mix(in srgb, var(--fg) 6%, var(--glass-cta-fill)),
-		color-mix(in srgb, var(--fg) 6%, var(--glass-cta-fill))
-	);
+	/* No full-bg darken on hover — only the cursor-follow circle */
+	--button-primary-bg-hover: var(--button-primary-bg);
+	--button-shine-opacity: 0.42;
 	--ink: var(--fg);
 	--ink83: var(--fg-83);
 	--ink66: var(--fg-66);
@@ -478,6 +481,7 @@ html .theme-dark {
 	--white8: color-mix(in srgb, #f8f8f8 8%, transparent);
 	--white4: color-mix(in srgb, #f8f8f8 4%, transparent);
 	--black: #121212;
+	--button-shine-opacity: 1;
 	color-scheme: dark;
 }
 
@@ -538,6 +542,12 @@ html .theme-light {
 	--shell: color-mix(in srgb, #000000 5.5%, #f8f8f8);
 	--shell-border: color-mix(in srgb, #000000 14%, transparent);
 	--scrim: color-mix(in srgb, #000000 42%, transparent);
+	--button-primary-bg: linear-gradient(
+		color-mix(in srgb, #ffffff 80%, #f8f8f8),
+		color-mix(in srgb, #ffffff 80%, #f8f8f8)
+	);
+	--button-primary-bg-hover: var(--button-primary-bg);
+	--button-shine-opacity: 0.42;
 	--white: #000000;
 	--white83: color-mix(in srgb, #000000 83%, transparent);
 	--white66: color-mix(in srgb, #000000 75%, transparent);

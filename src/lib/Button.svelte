@@ -72,6 +72,7 @@
 		--btn-active-scale: var(--button-active-scale, 0.97);
 		--btn-shine-size: var(--button-shine-size, 100px);
 		--btn-shine-blur: var(--button-shine-blur, 20px);
+		--btn-shine-opacity: var(--button-shine-opacity, 1);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -172,17 +173,15 @@
 	}
 
 	.alpha-btn.primary:hover:not(:disabled):not(.disabled) {
+		/* Prefer token hover; fall back to resting fill (no invented full-bg darken). */
 		background:
-			var(
-					--button-primary-bg-hover,
-					color-mix(in srgb, var(--fg, var(--ink)) 6%, var(--glass-cta-fill))
-				)
+			var(--button-primary-bg-hover, var(--button-primary-bg, var(--glass-cta-fill)))
 				padding-box,
 			var(--glass-shine) border-box;
 	}
 
 	.alpha-btn:hover:not(:disabled):not(.disabled)::before {
-		opacity: 1;
+		opacity: var(--btn-shine-opacity);
 	}
 
 	.alpha-btn:active:not(:disabled):not(.disabled) {
