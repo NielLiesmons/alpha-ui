@@ -130,7 +130,7 @@
 		pointer-events: none;
 	}
 
-	/* Team Planning list — fixed label column width */
+	/* Team Planning list - fixed label column width */
 	.list-title:global(.planning-title) {
 		width: 200px;
 		max-width: 200px;

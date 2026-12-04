@@ -3,7 +3,7 @@
 	 * Shared modal / sheet top chrome:
 	 * close (X) | centered title | trailing (more ⋯ or empty spacer for balance).
 	 * Desktop: 28 glass buttons, 14px title. Mobile: modal-round buttons (`size="modal"`),
-	 * 17px page-title style — slightly under page top-bar 44.
+	 * 17px page-title style - slightly under page top-bar 44.
 	 * Comment sheets keep a local topbar (Drag grabber) but match these metrics.
 	 */
 	import ChromeActionButton from './ChromeActionButton.svelte';
@@ -60,7 +60,7 @@
 		position: relative;
 		z-index: 5;
 		flex-shrink: 0;
-		/* 10 + 28btn + 10 — top pad matches horizontal pad of the button row. */
+		/* 10 + 28btn + 10 - top pad matches horizontal pad of the button row. */
 		height: 3rem;
 		display: grid;
 		grid-template-columns: 28px 1fr 28px;

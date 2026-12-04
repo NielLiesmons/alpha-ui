@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Menu — icons/menu.svg (two full bars, short third bar on the left).
+	 * Menu - icons/menu.svg (two full bars, short third bar on the left).
 	 * `mirror` flips it so the short bar sits on the right.
 	 * @type {{ size?: number, mirror?: boolean, className?: string }}
 	 */

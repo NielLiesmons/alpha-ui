@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Secondary glass CTA — outline / quieter actions beside primary.
+	 * Secondary glass CTA - outline / quieter actions beside primary.
 	 * @typedef {'md' | 'sm' | 'sheet'} BtnSize
 	 */
 	import Button from './Button.svelte';

@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * ChevronRight — popover row fallback (`back={false}`) or forward chrome caret
+	 * ChevronRight - popover row fallback (`back={false}`) or forward chrome caret
 	 * matching ChevronLeft / Close (`back={true}`).
-	 * Optical: right-pointing triangles read heavy on the left — host buttons
+	 * Optical: right-pointing triangles read heavy on the left - host buttons
 	 * may add `padding-left: 2px` (see BaseIcon / ChevronDown).
 	 * @type {{ size?: number, className?: string, strokeWidth?: number | string, back?: boolean }}
 	 */

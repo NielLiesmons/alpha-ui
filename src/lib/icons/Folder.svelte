@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Folder outline — matches icons/folder.svg / folder.png silhouette for Files nav.
+	 * Folder outline - matches icons/folder.svg / folder.png silhouette for Files nav.
 	 * Stroke uses --icon-stroke (non-scaling) so weight matches peer NavIcon glyphs.
 	 * @type {{ size?: number, className?: string }}
 	 */

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Product loader — metaball (legacy Spinner API).
+	 * Product loader - metaball (legacy Spinner API).
 	 * Prefer importing MetaballLoader; size numbers map to sm (≤14) / default.
 	 * @type {{ size?: number | 'sm' | 'default', label?: string }}
 	 */

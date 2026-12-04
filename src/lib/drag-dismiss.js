@@ -31,7 +31,7 @@ export function dragDismiss(node, params = {}) {
 	/** @type {number} */
 	let dy = 0;
 	let dragging = false;
-	/** Gesture claimed — browser scroll must not win. */
+	/** Gesture claimed - browser scroll must not win. */
 	let claimed = false;
 	/** @type {number | null} */
 	let pointerId = null;
@@ -126,7 +126,7 @@ export function dragDismiss(node, params = {}) {
 		startY = e.clientY;
 		startX = e.clientX;
 		dy = 0;
-		/* Capture only after claim — early capture fights taps and iOS scroll arbitration. */
+		/* Capture only after claim - early capture fights taps and iOS scroll arbitration. */
 	}
 
 	/** @param {PointerEvent} e */

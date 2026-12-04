@@ -11,9 +11,9 @@
 	let {
 		open = $bindable(false),
 		label = 'Dialog',
-		/** Enable drag-down dismiss on mobile (gesture only — no handle UI) */
+		/** Enable drag-down dismiss on mobile (gesture only - no handle UI) */
 		dragDismiss: dragDismissEnabled = true,
-		/** 'default' | 'media' — media ≈ 70vw × 90vh desktop viewer */
+		/** 'default' | 'media' - media ≈ 70vw × 90vh desktop viewer */
 		size = 'default',
 		children
 	} = $props();

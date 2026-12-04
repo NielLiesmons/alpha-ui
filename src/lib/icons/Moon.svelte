@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Moon — filled (theme Dark).
+	 * Moon - filled (theme Dark).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 16, className = '' } = $props();

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Copy — Zapstore overlapping rounded-rects glyph (stroke only).
+	 * Copy - Zapstore overlapping rounded-rects glyph (stroke only).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 15, className = '' } = $props();

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Phone / audio call — fill path from alpha-ui/icons/phone.svg (currentColor).
+	 * Phone / audio call - fill path from alpha-ui/icons/phone.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 16, className = '' } = $props();

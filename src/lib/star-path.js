@@ -1,5 +1,5 @@
 /**
- * Soft 5-point star path (rounded tips / dents — not spiky).
+ * Soft 5-point star path (rounded tips / dents - not spiky).
  * @param {{ cx?: number, cy?: number, outer?: number, inner?: number, tipRound?: number, dentRound?: number }} [opts]
  */
 export function softStarPath(opts = {}) {
@@ -44,7 +44,7 @@ export function softStarPath(opts = {}) {
 /** Shared 24×24 path for EnterpriseBox */
 export const ENTERPRISE_STAR_24 = softStarPath();
 
-/** Shared 18×18 path for nav Entreprises icon — slightly larger optical mass */
+/** Shared 18×18 path for nav Entreprises icon - slightly larger optical mass */
 export const ENTERPRISE_STAR_18 = softStarPath({
 	cx: 9,
 	cy: 9,

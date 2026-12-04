@@ -11,9 +11,9 @@
 	let { size = 'default', label = 'Loading', class: className = '' } = $props();
 
 	/**
-	 * Intrinsic box — never grow/shrink in flex chrome.
+	 * Intrinsic box - never grow/shrink in flex chrome.
 	 * sm = title pills (~1.5× prior 18×10); default = boot / empty states.
-	 * Number = height in px (width = 1.7× — balls sit a hair closer than 1.8×).
+	 * Number = height in px (width = 1.7× - balls sit a hair closer than 1.8×).
 	 * @param {'sm' | 'default' | number} s
 	 */
 	function dims(s) {

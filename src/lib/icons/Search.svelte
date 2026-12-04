@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Search — fill path from alpha-ui/icons/search.svg (currentColor).
+	 * Search - fill path from alpha-ui/icons/search.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 16, className = '' } = $props();

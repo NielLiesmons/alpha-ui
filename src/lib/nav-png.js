@@ -1,6 +1,6 @@
 /**
  * Optional PNG art for selected nav sections (alpha-ui/icons/{name}.png).
- * Missing files → null (show nothing — never invent assets).
+ * Missing files → null (show nothing - never invent assets).
  */
 
 /** @type {Record<string, string>} */

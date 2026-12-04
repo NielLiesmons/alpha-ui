@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Text — stroke path from alpha-ui/icons/text.svg (currentColor).
+	 * Text - stroke path from alpha-ui/icons/text.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 15, className = '' } = $props();

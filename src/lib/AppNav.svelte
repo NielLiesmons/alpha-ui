@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Sidebar section rows + mobile bottom pill — presentation only.
+	 * Sidebar section rows + mobile bottom pill - presentation only.
 	 * Used by UiShell; apps may also compose it directly.
 	 */
 	import NavIcon from './NavIcon.svelte';

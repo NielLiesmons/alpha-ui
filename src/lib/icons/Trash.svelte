@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Trash — single stroke path from alpha-ui/icons/trash.svg.
+	 * Trash - single stroke path from alpha-ui/icons/trash.svg.
 	 * Subpaths leave gaps so round caps don’t stack at low opacity.
 	 * @type {{ size?: number, className?: string }}
 	 */

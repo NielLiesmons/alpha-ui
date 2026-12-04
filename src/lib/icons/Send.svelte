@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Upward send mark — site comment/contact composers (`send="arrow"`).
+	 * Upward send mark - site comment/contact composers (`send="arrow"`).
 	 * Team chat keeps the Alpha logo via ChatComposer `send="brand"`.
 	 * @type {{ size?: number, className?: string }}
 	 */

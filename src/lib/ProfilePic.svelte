@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Shared circular profile pic — Inter initials, email/name hue hash,
+	 * Shared circular profile pic - Inter initials, email/name hue hash,
 	 * optional `pictureUrl` for real photos. Used by Team, Bley, Niel.
 	 */
 	import {
@@ -117,7 +117,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		/* Never inherit display/Ovo from marketing chrome — Inter like Team. */
+		/* Never inherit display/Ovo from marketing chrome - Inter like Team. */
 		font-family: 'Inter', var(--font-sans), var(--font), system-ui, sans-serif;
 		font-weight: 700;
 		line-height: 1;

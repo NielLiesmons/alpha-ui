@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Archive — box + lid from alpha-ui/icons/archive.svg.
+	 * Archive - box + lid from alpha-ui/icons/archive.svg.
 	 * Default stroked for chrome / popovers; `filled` for solid mark.
 	 * @type {{ size?: number, className?: string, filled?: boolean, strokeWidth?: number | string }}
 	 */

@@ -27,6 +27,16 @@
 			<rect x="21" y="3" width="2" height="15" rx="1" fill="currentColor" />
 			<rect x="25" y="5" width="2" height="11" rx="1" fill="currentColor" />
 		</svg>
+	{:else if name === 'photos' || name === 'photo'}
+		<!-- alpha-ui/icons/photos.svg - stacked frames + lens -->
+		<svg viewBox="0 0 64 62" fill="none" aria-hidden="true">
+			<path
+				d="M51.8997 55.9025C53.5394 55.7021 55.0549 55.0264 56.2831 54.0031C57.8762 52.6758 58.9858 50.7635 59.2553 48.5451L63.4377 14.1242C63.9995 9.50011 60.699 5.29697 56.0657 4.73623L21.5762 0.562185C17.1605 0.0277799 13.1279 2.99454 12.2725 7.2771C12.1878 7.70154 12.1768 8.13677 12.1912 8.56932L12.2374 9.95895M8.95079 61.5H43.6929C48.3602 61.5 52.1437 57.724 52.1437 53.066V18.3929C52.1437 13.735 48.3602 9.95895 43.6929 9.95895H8.95079C4.28355 9.95895 0.5 13.735 0.5 18.3929V53.066C0.5 57.724 4.28355 61.5 8.95079 61.5ZM24.1575 28.4213C24.1575 31.7854 21.4249 34.5125 18.0541 34.5125C14.6834 34.5125 11.9508 31.7854 11.9508 28.4213C11.9508 25.0572 14.6834 22.3301 18.0541 22.3301C21.4249 22.3301 24.1575 25.0572 24.1575 28.4213Z"
+				stroke="currentColor"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		</svg>
 	{:else if name === 'playlist' || name === 'playlists'}
 		<!-- alpha-ui/icons/playlist.svg (filled) -->
 		<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -95,7 +105,7 @@
 			/>
 		</svg>
 	{:else if name === 'drive' || name === 'folder' || name === 'files' || name === 'file'}
-		<!-- alpha-ui/icons/folder.svg — open-folder outline matched to folder.png -->
+		<!-- alpha-ui/icons/folder.svg - open-folder outline matched to folder.png -->
 		<svg viewBox="0 0 69 66" fill="none" aria-hidden="true">
 			<path
 				d="M4 64.9953C2.83333 65.162 0.5 63.9953 0.5 57.9953V9.88774C0.5 8.48407 1.4733 7.2768 2.84289 6.96934L22.5619 2.54262C23.8121 2.26197 25 3.21278 25 4.49405V4.98975C25 6.27319 26.1917 7.22445 27.4432 6.94001L55.5568 0.550577C56.8083 0.266139 58 1.2174 58 2.50084V8.99529M3.49997 64.9752C7.09997 64.9752 7.99997 61.3085 7.99997 59.4752C8.8333 48.4752 12.6 27.9744 13 23.9744C13.4766 19.2084 15.5 18.9737 18.5 17.9743C21.3855 17.0131 60.5478 8.7253 63.5 7.99423C66.4504 7.26359 68.5 8.4953 68 12.0016C67.3592 16.4953 64.8563 38.0012 64.5 40.4953C63.5 47.4953 62.6871 50.6121 58.2871 52.2121C54.7368 53.5031 23.7871 60.5308 9.28708 64.5402C5.82792 65.1292 5.28708 65.1847 3.49997 64.9752Z"
@@ -152,7 +162,7 @@
 			/>
 		</svg>
 	{:else if name === 'calendar' || name === 'planning'}
-		<!-- alpha-ui/icons/planning.svg — optically slightly smaller than peer glyphs -->
+		<!-- alpha-ui/icons/planning.svg - optically slightly smaller than peer glyphs -->
 		<svg viewBox="0 0 10 10" fill="none" aria-hidden="true" class="planning-glyph">
 			<path d="M1 1H7M4 5H9M2 9H6" stroke="currentColor" stroke-linecap="round" />
 		</svg>
@@ -162,7 +172,7 @@
 			<path d="M9 1.5v15M1.5 9h15" stroke="currentColor" stroke-linecap="round" />
 		</svg>
 	{:else if name === 'player'}
-		<!-- Bley play glyph — stroke; optical size matched to peer icons -->
+		<!-- Bley play glyph - stroke; optical size matched to peer icons -->
 		<svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
 			<g transform="translate(2.1, 1.85) scale(0.92)">
 				<path
@@ -209,7 +219,7 @@
 			/>
 		</svg>
 	{:else if name === 'accounts' || name === 'people' || name === 'members'}
-		<!-- alpha-ui/icons/profile.svg (filled) — shared people glyph -->
+		<!-- alpha-ui/icons/profile.svg (filled) - shared people glyph -->
 		<svg viewBox="0 0 16 20" fill="none" aria-hidden="true">
 			<path
 				d="M16 16.2353C16 18.3145 12.4183 20 8 20C3.58172 20 0 18.3145 0 16.2353C0 14.1561 3.58172 12.4706 8 12.4706C12.4183 12.4706 16 14.1561 16 16.2353Z"
@@ -248,7 +258,7 @@
 			/>
 		</svg>
 	{:else if name === 'filter'}
-		<!-- Same glyph as list-top filter in UiShell — 16 slot, --icon-stroke -->
+		<!-- Same glyph as list-top filter in UiShell - 16 slot, --icon-stroke -->
 		<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
 			<path
 				d="M2.5 4h11M4.5 8h7M6.5 12h3"
@@ -286,7 +296,7 @@
 </BaseIcon>
 
 <style>
-	/* Planning bars read large in a square slot — shrink optically vs peer icons */
+	/* Planning bars read large in a square slot - shrink optically vs peer icons */
 	:global(.planning-glyph) {
 		width: 78% !important;
 		height: 78% !important;

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Video call — fill path from alpha-ui/icons/video-call.svg (currentColor).
+	 * Video call - fill path from alpha-ui/icons/video-call.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 16, className = '' } = $props();

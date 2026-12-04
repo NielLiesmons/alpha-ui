@@ -21,7 +21,7 @@
 	box-sizing: border-box;
 }
 
-/* Specular stroke — same treatment as ChatChannelPanel `.scroll-fab::after`. */
+/* Specular stroke - same treatment as ChatChannelPanel `.scroll-fab::after`. */
 .alpha-popover::after {
 	content: '';
 	position: absolute;
@@ -54,7 +54,7 @@
 	flex-direction: column;
 	min-height: 0;
 	overflow: auto;
-	/* Tight to first/last rows — no outer vertical padding */
+	/* Tight to first/last rows - no outer vertical padding */
 	padding: 0;
 	margin: 0;
 }
@@ -89,7 +89,7 @@
 .alpha-popover-item[aria-checked='true'],
 .alpha-popover-item.on {
 	background: var(--fg-4);
-	/* Labels stay muted — never jump to full --fg */
+	/* Labels stay muted - never jump to full --fg */
 	color: var(--fg-66);
 }
 
@@ -109,7 +109,7 @@
 	background: var(--fg-8);
 }
 
-/* Unstyled square — sizes glyphs only (no bg / border / radius). */
+/* Unstyled square - sizes glyphs only (no bg / border / radius). */
 .alpha-popover-ico {
 	flex-shrink: 0;
 	width: 1.125rem;

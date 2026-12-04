@@ -59,7 +59,7 @@
 		padding-top: 4px;
 	}
 
-	/* Snippet passed but rendered nothing — drop the flex gap slot */
+	/* Snippet passed but rendered nothing - drop the flex gap slot */
 	.detail-title-side:empty {
 		display: none;
 	}

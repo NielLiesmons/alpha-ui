@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Storage — fill paths from alpha-ui/icons/storage.svg (currentColor).
+	 * Storage - fill paths from alpha-ui/icons/storage.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 18, className = '' } = $props();

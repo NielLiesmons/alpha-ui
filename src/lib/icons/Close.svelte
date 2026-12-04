@@ -37,7 +37,7 @@
 		height: 100%;
 	}
 
-	/* Round chrome (forced via ChromeActionButton.round) — same large X on desktop pubs. */
+	/* Round chrome (forced via ChromeActionButton.round) - same large X on desktop pubs. */
 	:global(.chrome-btn.round) > .icon,
 	:global(.chrome-btn.round) > .icon :global(svg) {
 		width: var(--close-icon-size-mobile, 1.75rem);
@@ -53,7 +53,7 @@
 		height: 100% !important;
 	}
 
-	/* One shared mobile rule — SheetTopbar, comments, lightbox, voice player, etc. */
+	/* One shared mobile rule - SheetTopbar, comments, lightbox, voice player, etc. */
 	@media (max-width: 767px) {
 		.icon {
 			width: var(--close-icon-size-mobile, 1.75rem);

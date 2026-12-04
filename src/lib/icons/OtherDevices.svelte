@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Other devices — fill paths from alpha-ui/icons/other-devices.svg (currentColor).
+	 * Other devices - fill paths from alpha-ui/icons/other-devices.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 18, className = '' } = $props();

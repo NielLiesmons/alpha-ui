@@ -3,7 +3,7 @@
  * on a column root (list-top / detail-top / ChromeMobileBar ::after).
  *
  * At scrollTop 0 the fade is invisible. Opacity ramps linearly over the first
- * `fadePx` pixels scrolled — never paint a top fade onto first content at rest.
+ * `fadePx` pixels scrolled - never paint a top fade onto first content at rest.
  *
  * Prefers nested `.feed` / `.fill` / `.ptr-scroll` over wrapping `.body`
  * (often overflow:hidden). Skips keep-alive / inert / visibility:hidden panes
@@ -67,8 +67,13 @@ export function attachChromeScrollFade(root, setFade, fadePx = CHROME_SCROLL_FAD
 	function findScroller(el) {
 		if (!el || !(el instanceof Element)) return null;
 
-		/* Prefer real feed scrollports — never bind a non-scrolling .body wrapper first. */
-		const preferred = el.querySelectorAll('.feed, .fill, .ptr-scroll');
+		/* Root may be the scrollport (PubModal .article-scroll). */
+		if (el instanceof HTMLElement && isScrollableY(el)) {
+			return el;
+		}
+
+		/* Prefer real feed scrollports - never bind a non-scrolling .body wrapper first. */
+		const preferred = el.querySelectorAll('.feed, .fill, .ptr-scroll, .article-scroll');
 		for (const node of preferred) {
 			if (!isVisibleInRoot(node, el)) continue;
 			if (isScrollableY(node) && node.scrollHeight > node.clientHeight + 1) {

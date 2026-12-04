@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Configurable Alpha app shell — sidebar + list/detail + mobile drawer nav.
+	 * Configurable Alpha app shell - sidebar + list/detail + mobile drawer nav.
 	 * Apps pass sections and own domain logic; this owns chrome presentation.
 	 */
 	import { onDestroy } from 'svelte';
@@ -165,23 +165,22 @@
 	let isMobileViewport = $state(false);
 	/** Ignore our own pushState/back while syncing the Android-back trap. */
 	let ignoreNavPop = false;
-	/** True while history.back() is closing the menu — popstate must not reopen it. */
+	/** True while history.back() is closing the menu - popstate must not reopen it. */
 	let navClosePending = false;
-	/** Last path we armed — popstate with a path change is section back, not nav. */
+	/** Last path we armed - popstate with a path change is section back, not nav. */
 	let navArmedPath = '';
 	/** Only close the menu when the section href actually changes. */
 	let lastNavHref = '';
-	/** Detail pane covering the list — hide the menu chrome so back stays usable. */
+	/** Detail pane covering the list - hide the menu chrome so back stays usable. */
 	let detailCovering = $state(false);
 	/**
-	 * Chat width morph only after a compact↔wide toggle on Chat —
-	 * never when first landing on the section (wide is the default).
+	 * Chat width morph only after a compact↔wide toggle on Chat - * never when first landing on the section (wide is the default).
 	 */
 	let chatWasCompact = $state(false);
 
 	/*
 	 * Compact↔wide morph only while staying on Chat. Leaving/entering the
-	 * section must snap widths — never animate listSize across routes.
+	 * section must snap widths - never animate listSize across routes.
 	 */
 	let prevListSize = /** @type {'default' | 'chat'} */ (listSize);
 	$effect(() => {
@@ -194,7 +193,7 @@
 			return;
 		}
 		if (leftOrEnteredChat) {
-			/* Fresh Chat land — wide default, no morph from prior section. */
+			/* Fresh Chat land - wide default, no morph from prior section. */
 			chatWasCompact = false;
 			return;
 		}
@@ -315,7 +314,7 @@
 		return out;
 	});
 
-	/** Bundled image fallback when a space-brand blob/favicon fails — never NavIcon/globe. */
+	/** Bundled image fallback when a space-brand blob/favicon fails - never NavIcon/globe. */
 	const SPACE_BRAND_IMG_FALLBACK = '/icons/icon-192.png';
 
 	/**
@@ -406,7 +405,7 @@
 			ignoreNavPop = true;
 			history.back();
 			mobileNavOpen = false;
-			/* Popstate may arrive after the microtask — keep ignore until it runs. */
+			/* Popstate may arrive after the microtask - keep ignore until it runs. */
 			requestAnimationFrame(() => {
 				ignoreNavPop = false;
 			});
@@ -425,13 +424,13 @@
 		const useHistory = opts.history !== false;
 		menuDrag = null;
 		mobileNavOpen = true;
-		/* Never pushState for the drawer — it raced SvelteKit section goto. */
+		/* Never pushState for the drawer - it raced SvelteKit section goto. */
 		void useHistory;
 	}
 
 	function toggleMobileNav() {
 		/*
-		 * Pill / peek toggle must NOT pushState — an alphaNav history entry per
+		 * Pill / peek toggle must NOT pushState - an alphaNav history entry per
 		 * open left a duplicate same-URL frame that raced SvelteKit goto and
 		 * emptied the list pane every other section switch.
 		 * Android-back open still uses openMobileNav({ history: true }) in popstate.
@@ -442,7 +441,7 @@
 
 	/** @param {string} href */
 	function go(href) {
-		/* Navigating away — don't history.back() into the previous section. */
+		/* Navigating away - don't history.back() into the previous section. */
 		closeMobileNav({ history: false });
 		onNavigate(href);
 	}
@@ -502,12 +501,12 @@
 	});
 
 	/**
-	 * Android-back “trap” pushState is DISABLED — it raced SvelteKit goto and
+	 * Android-back “trap” pushState is DISABLED - it raced SvelteKit goto and
 	 * left the list pane empty ~50% of the time on section switches (live repro).
 	 * Same-URL back still opens the drawer via popstate without pushing.
 	 */
 	function rearmNavTrap() {
-		/* no-op — see comment above */
+		/* no-op - see comment above */
 	}
 
 	$effect(() => {
@@ -540,7 +539,7 @@
 			const pathChanged = Boolean(navArmedPath) && path !== navArmedPath;
 			navArmedPath = path;
 
-			/* Detail / comments overlays own their history — don't steal that back. */
+			/* Detail / comments overlays own their history - don't steal that back. */
 			if (
 				detailOpen() ||
 				detailCovering ||
@@ -563,7 +562,7 @@
 			if (mobileNavOpen) {
 				mobileNavOpen = false;
 				menuDrag = null;
-				/* Trap was consumed — re-arm so the next back opens nav again. */
+				/* Trap was consumed - re-arm so the next back opens nav again. */
 				rearmNavTrap();
 				return;
 			}
@@ -584,7 +583,7 @@
 	 * so status-bar / home-indicator safe areas match the nav column (top + bottom).
 	 * Closed → gutters use --shell via app.css. html.nav-menu-open { background: var(--shell) }.
 	 *
-	 * Do NOT remove nav-menu-open in $effect cleanup — Svelte re-runs cleanup before every
+	 * Do NOT remove nav-menu-open in $effect cleanup - Svelte re-runs cleanup before every
 	 * re-execution, which flashed html/body back to --shell (wrong home-indicator strip).
 	 * Toggle only in the effect body; clear on destroy.
 	 */
@@ -630,7 +629,7 @@
 	 * - Deeper pages (detail covering / alphaLayer / nested title) → history.back
 	 * Detail chrome owns the visual underlay when `.detail.open`; shell stays hands-off then.
 	 * Listen on the wrap (capture) so nav-peek / feed / PTR children still bubble here.
-	 * Avoid shell-level touch-action: pan-y — it lets the browser cancel horizontal claims.
+	 * Avoid shell-level touch-action: pan-y - it lets the browser cancel horizontal claims.
 	 */
 	$effect(() => {
 		const root = workspaceWrapEl;
@@ -652,7 +651,7 @@
 			return Number.isFinite(n) && n > 0 ? n : window.innerWidth * 0.67;
 		}
 
-		/** Nested list / history layer — swipe-back instead of opening nav. */
+		/** Nested list / history layer - swipe-back instead of opening nav. */
 		function deeperPage() {
 			if (detailOpen() || detailCovering) return true;
 			if (typeof history !== 'undefined' && history.state?.alphaLayer) return true;
@@ -710,7 +709,7 @@
 			const span = drawerSpan();
 			if (!claimed) {
 				if (Math.abs(dx) < CLAIM && Math.abs(dy) < CLAIM) return;
-				/* Vertical wins — abandon (scroll / PTR). */
+				/* Vertical wins - abandon (scroll / PTR). */
 				if (Math.abs(dy) >= Math.abs(dx)) {
 					tracking = false;
 					mode = null;
@@ -772,7 +771,7 @@
 			}
 			const nextOpen = startOpen ? p > 1 - CLOSE_AT : p >= OPEN_AT;
 			menuDrag = null;
-			/* history:false — same as pill toggle; avoid duplicate same-URL frames. */
+			/* history:false - same as pill toggle; avoid duplicate same-URL frames. */
 			if (nextOpen) openMobileNav({ history: false });
 			else closeMobileNav({ history: false });
 			queueMicrotask(() => {
@@ -1121,7 +1120,7 @@
 								? null
 								: typeof titleIcon === 'string'
 									? navPngUrl(titleIcon)
-									: /* Off-nav roots (Settings) fall back to Chat in activeItem — never paint Chat’s PNG on a foreign title. */
+									: /* Off-nav roots (Settings) fall back to Chat in activeItem - never paint Chat’s PNG on a foreign title. */
 										pillMatched
 										? navPngUrl(activeItem.icon)
 										: null}
@@ -1302,7 +1301,7 @@
 				{#if onRefresh}
 					<PullToRefresh onRefresh={onRefresh}>
 						<!--
-							Never {#if}-unmount children while blanking — that tore out
+							Never {#if}-unmount children while blanking - that tore out
 							SvelteKit’s page outlet mid-goto and left the pane empty.
 							CSS-hide only; SK can swap the route under the blank.
 						-->
@@ -1493,7 +1492,7 @@
 		z-index: 1;
 	}
 
-	/* Pfp + name — glass pill when Settings is selected; chrome invisible otherwise */
+	/* Pfp + name - glass pill when Settings is selected; chrome invisible otherwise */
 	.account-pill {
 		display: inline-flex;
 		align-items: center;
@@ -1888,7 +1887,7 @@
 	/*
 	 * Nav column: fixed top chrome + scrollable items + fixed bottom trail
 	 * (voice player / PWA install). Only `.sidebar-nav` scrolls.
-	 * Children must NOT flex-shrink — default shrink crushed section rows when
+	 * Children must NOT flex-shrink - default shrink crushed section rows when
 	 * the keyboard + trail panels left a tiny middle instead of scrolling.
 	 */
 	.sidebar-nav {
@@ -2154,12 +2153,12 @@
 		color: var(--white66);
 	}
 
-	/* Chat unread only: breathe from pill edge — do not shift creatable + stacks. */
+	/* Chat unread only: breathe from pill edge - do not shift creatable + stacks. */
 	.nav-row :global(.unread-mark) {
 		padding-inline-end: 0.75rem;
 	}
 
-	/* UnreadMark count: muted white on dark nav — never accent / full ink. */
+	/* UnreadMark count: muted white on dark nav - never accent / full ink. */
 	.nav-row :global(.unread-mark .n) {
 		color: var(--white66);
 		font-weight: 500;
@@ -2252,7 +2251,7 @@
 	}
 
 	@media (min-width: 768px) {
-		/* Feed : Notifications = φ : 1 — scales on tiny laptops and ultrawide. */
+		/* Feed : Notifications = φ : 1 - scales on tiny laptops and ultrawide. */
 		.shell.list-chat:not(.chat-compact) .list-col.chat {
 			flex: var(--phi, 1.618) 1 0;
 			width: auto;
@@ -2303,7 +2302,7 @@
 	}
 
 
-	/* Floating header — solid control row; fade veil only as content scrolls under */
+	/* Floating header - solid control row; fade veil only as content scrolls under */
 	.list-top {
 		position: absolute;
 		top: 0;
@@ -2346,7 +2345,7 @@
 		z-index: -1;
 	}
 
-	/* :global — slotted titles/actions (AppShell) share the control-row height;
+	/* :global - slotted titles/actions (AppShell) share the control-row height;
 	   scoped selectors alone never match cross-component class names. */
 	@media (min-width: 768px) {
 		.list-top > :global(.list-title-row),
@@ -2358,7 +2357,7 @@
 		}
 	}
 
-	/* :global(*) — slotted ListTitleChrome roots are other components' scoped
+	/* :global(*) - slotted ListTitleChrome roots are other components' scoped
 	   nodes; without :global, Svelte rewrites this to >:where(.svelte-…) and
 	   back/title clicks stay dead under list-top's pointer-events: none. */
 	.list-top > :global(*) {
@@ -2478,7 +2477,7 @@
 		gap: 0.375rem;
 	}
 
-	/* Desktop: chrome-desk squared; circles mobile-only — rem tracks --ui-scale */
+	/* Desktop: chrome-desk squared; circles mobile-only - rem tracks --ui-scale */
 	.chrome-btn {
 		width: var(--chrome-desk, 1.75rem);
 		height: var(--chrome-desk, 1.75rem);
@@ -2565,7 +2564,7 @@
 			--menu-progress: 0;
 			/* Page peeks ~33% when drawer open; sidebar fills the rest */
 			--mobile-drawer: 67vw;
-			/* Page card letterbox (px — must match workspace-wrap margins) */
+			/* Page card letterbox (px - must match workspace-wrap margins) */
 			--nav-open-gutter: 12px;
 			/*
 			 * Bottom letterbox clears the home indicator. The page card is --bg;
@@ -2578,7 +2577,7 @@
 			/*
 			 * Shared chrome inset below safe-area for account row + compact chevron.
 			 * Keep both bars on this token so they stay vertically aligned.
-			 * Was 2.25rem (~36px×ui-scale) — sat too low under the status bar.
+			 * Was 2.25rem (~36px×ui-scale) - sat too low under the status bar.
 			 */
 			--nav-open-chrome-pad: 0.625rem;
 			--feed-pad-top: calc(3.25rem + env(safe-area-inset-top, 0px));
@@ -2607,7 +2606,7 @@
 			width: var(--mobile-drawer);
 			z-index: 1;
 			/*
-			 * Viewport Y of account row = gutter + chrome-pad + safe-area — same as the
+			 * Viewport Y of account row = gutter + chrome-pad + safe-area - same as the
 			 * compact chevron on the slid page (page already sits in --nav-open-gutter).
 			 */
 			padding: calc(
@@ -2615,7 +2614,7 @@
 				)
 				0.875rem var(--nav-open-gutter-bottom);
 			background: var(--shell);
-			/* Glass/lift come from theme tokens — do not re-mix ink into bg here */
+			/* Glass/lift come from theme tokens - do not re-mix ink into bg here */
 			pointer-events: none;
 		}
 
@@ -2643,7 +2642,7 @@
 			gap: 0.5rem;
 		}
 
-		/* Mobile only — a bit more air between account row and nav items */
+		/* Mobile only - a bit more air between account row and nav items */
 		.sidebar-inner {
 			gap: 1rem;
 		}
@@ -2659,7 +2658,7 @@
 			border-radius: 9999px;
 		}
 
-		/* Nav Search glyph — fully :global so Svelte won’t strip unused .icon */
+		/* Nav Search glyph - fully :global so Svelte won’t strip unused .icon */
 		:global(.top-search .icon),
 		:global(.top-search svg) {
 			width: 1.125rem !important;
@@ -2685,7 +2684,7 @@
 			padding: 0;
 			display: flex;
 			overflow: hidden;
-			/* Same surface closed or open — never lighten/darken when slid */
+			/* Same surface closed or open - never lighten/darken when slid */
 			background: var(--bg);
 			/* Allow horizontal menu swipe + vertical scroll; claim in JS after intent. */
 			touch-action: manipulation;
@@ -2711,7 +2710,7 @@
 						(var(--nav-open-gutter) + var(--nav-open-gutter-bottom)) * var(--menu-progress)
 					)
 			);
-			/* Quiet edge only — no fill/scrim that changes the page look */
+			/* Quiet edge only - no fill/scrim that changes the page look */
 			box-shadow:
 				0 0 0 calc(1px * var(--menu-progress))
 					color-mix(in srgb, var(--fg) calc(8% * var(--menu-progress)), transparent),
@@ -2844,7 +2843,7 @@
 			flex-shrink: 0;
 		}
 
-		/* Section icon + title pill — opens the slide-over menu; collapses to round › when open */
+		/* Section icon + title pill - opens the slide-over menu; collapses to round › when open */
 		.mobile-title-pill {
 			position: relative;
 			z-index: 2;
@@ -2948,7 +2947,7 @@
 			align-items: center;
 			gap: 0.375rem;
 			min-width: 0;
-			/* Intrinsic — never flex-grow and invent space after the icon. */
+			/* Intrinsic - never flex-grow and invent space after the icon. */
 			flex: 0 1 auto;
 		}
 
@@ -2982,7 +2981,7 @@
 		}
 
 		/*
-		 * Pill owns the section/folder label on mobile — hide slotted centered
+		 * Pill owns the section/folder label on mobile - hide slotted centered
 		 * titles (ListTitleChrome + MailFolderTitle). CSS media (not JS class)
 		 * so first paint never shows a duplicate. Restored after 268b7a6 drop.
 		 */
@@ -2997,7 +2996,7 @@
 			pointer-events: none;
 		}
 
-		/* Soft veil at bottom (safe-area only — no pill). Chat owns its composer fade. */
+		/* Soft veil at bottom (safe-area only - no pill). Chat owns its composer fade. */
 		.list-bottom-fade {
 			display: block;
 			position: absolute;

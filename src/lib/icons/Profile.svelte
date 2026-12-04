@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Profile — filled person from alpha-ui/icons/profile.svg (currentColor).
+	 * Profile - filled person from alpha-ui/icons/profile.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 18, className = '' } = $props();

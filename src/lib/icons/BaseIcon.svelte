@@ -3,7 +3,7 @@
 	 * Zapstore-style icon frame: fixed square slot, glyph keeps its viewBox aspect.
 	 *
 	 * Optical centering for triangle / chevron glyphs (ChevronDown, L/R carets):
-	 * geometric center looks off — nudge **+2px toward the open side**
+	 * geometric center looks off - nudge **+2px toward the open side**
 	 * (ChevronDown → `padding-top: 2px`; left → pad-right; right → pad-left).
 	 * Prefer the dedicated `ChevronDown` / `ChevronLeft` / `ChevronRight` icons
 	 * (or the same pad on the host glass button) over a raw centered SVG.
@@ -34,7 +34,7 @@
 		overflow: visible;
 	}
 
-	/* Screen-px stroke — equal weight across different viewBoxes */
+	/* Screen-px stroke - equal weight across different viewBoxes */
 	.icon :global(path),
 	.icon :global(rect),
 	.icon :global(circle),

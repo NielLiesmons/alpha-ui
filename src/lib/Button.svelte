@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Shared Alpha CTA button — glass stroke (--glass-shine) + pointer highlight + scale.
+	 * Shared Alpha CTA button - glass stroke (--glass-shine) + pointer highlight + scale.
 	 * Variants: primary (Team publish / site main CTA), glass (secondary outline).
 	 *
 	 * @typedef {'primary' | 'glass'} BtnVariant
@@ -129,12 +129,12 @@
 	}
 
 	.alpha-btn.glass {
-		/* Secondary glass — --glass-btn-fill (light = white-ish; dark = quiet fg wash) */
+		/* Secondary glass - --glass-btn-fill (light = white-ish; dark = quiet fg wash) */
 		--btn-glass-fill: var(
 			--glass-btn-fill,
 			color-mix(in srgb, var(--fg, var(--ink)) 10%, transparent)
 		);
-		/* Solid color-mix in padding-box layer is dropped by WebKit — duplicate stop gradient. */
+		/* Solid color-mix in padding-box layer is dropped by WebKit - duplicate stop gradient. */
 		background:
 			linear-gradient(var(--btn-glass-fill), var(--btn-glass-fill)) padding-box,
 			var(--glass-shine) border-box;

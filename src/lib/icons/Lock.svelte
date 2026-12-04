@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Lock — fill path from alpha-ui/icons/lock.svg (currentColor).
+	 * Lock - fill path from alpha-ui/icons/lock.svg (currentColor).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 16, className = '' } = $props();

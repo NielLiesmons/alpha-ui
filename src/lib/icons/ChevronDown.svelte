@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * ChevronDown — triangle / caret pointing down.
-	 * Optical: down-pointing triangle reads high in a square slot — nudge +2px
+	 * ChevronDown - triangle / caret pointing down.
+	 * Optical: down-pointing triangle reads high in a square slot - nudge +2px
 	 * on top (toward the open side). Prefer this over a raw centered SVG.
 	 * @type {{ size?: number, className?: string, strokeWidth?: number | string }}
 	 */
@@ -38,7 +38,7 @@
 		flex-shrink: 0;
 		line-height: 0;
 		color: inherit;
-		/* Optical nudge — down-pointing triangle reads high; push toward open side */
+		/* Optical nudge - down-pointing triangle reads high; push toward open side */
 		padding-top: 2px;
 		box-sizing: content-box;
 	}

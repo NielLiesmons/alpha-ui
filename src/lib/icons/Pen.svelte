@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Pen — outlined stroke from alpha-ui/icons/pen.svg.
+	 * Pen - outlined stroke from alpha-ui/icons/pen.svg.
 	 * Stroke is 1.5 screen px (non-scaling) to match chrome plus/filter.
 	 * @type {{ size?: number, className?: string }}
 	 */

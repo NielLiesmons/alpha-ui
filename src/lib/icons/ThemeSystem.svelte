@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Theme system — filled display (follow OS light/dark).
+	 * Theme system - filled display (follow OS light/dark).
 	 * @type {{ size?: number, className?: string }}
 	 */
 	let { size = 16, className = '' } = $props();

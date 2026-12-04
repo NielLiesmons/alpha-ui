@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Canonical dropdown / overflow menu — glass FloatPanel + shared popover rows.
+	 * Canonical dropdown / overflow menu - glass FloatPanel + shared popover rows.
 	 * Items render with `.alpha-popover-ico` + muted label; missing icons → ChevronRight.
 	 * Destructive rows use accent-3. Pass `point` for context menus (tap/pointer).
 	 */

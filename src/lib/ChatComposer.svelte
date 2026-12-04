@@ -2,7 +2,7 @@
 	import Send from './icons/Send.svelte';
 
 	/**
-	 * Presentational chat composer pill — Team ChatChannelPanel chrome.
+	 * Presentational chat composer pill - Team ChatChannelPanel chrome.
 	 * Pass interactive controls via slots; `demo` renders a static bar.
 	 *
 	 * `send`: `"brand"` = Alpha logo (Team); `"arrow"` = upward send arrow (sites).
@@ -103,7 +103,7 @@
 
 <style>
 	.composer-pill {
-		/* Fixed equal radii — never a full pill (multi-line drafts look broken with 9999). */
+		/* Fixed equal radii - never a full pill (multi-line drafts look broken with 9999). */
 		--composer-radius: 23.5px;
 		--composer-quote-inset: 0.5rem;
 		/* Match Team ChatComposerBar control box (pad + 1.25rem lh); inherits if set. */

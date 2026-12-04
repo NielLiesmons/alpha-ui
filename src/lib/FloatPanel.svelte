@@ -3,7 +3,7 @@
 	 * Light glass popover portaled to body so it is never clipped by modal overflow.
 	 * Drop-ups anchor to the trigger’s top edge using the panel’s real height.
 	 * Prefer `anchor` for chrome triggers; pass `point` (clientX/Y) for context menus
-	 * so the panel opens at the pointer/tap — not below a whole card.
+	 * so the panel opens at the pointer/tap - not below a whole card.
 	 */
 	import { tick } from 'svelte';
 
@@ -76,7 +76,7 @@
 		if (placement === 'below') {
 			top = r.bottom + gap;
 			if (top + panelH > vh - 8) {
-				/* Flip up — sit flush above the trigger */
+				/* Flip up - sit flush above the trigger */
 				top = r.top - gap - panelH;
 			}
 		} else {
@@ -174,7 +174,7 @@
 		pointer-events: auto;
 	}
 
-	/* Not named `.panel` — app.css `.panel` is a solid surface card and would
+	/* Not named `.panel` - app.css `.panel` is a solid surface card and would
 	   override the shared `.alpha-popover` glass at equal specificity. */
 	.float-panel {
 		position: absolute;
