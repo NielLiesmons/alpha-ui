@@ -51,3 +51,4 @@ Admin and Player share Drive auth via parent-domain cookie `Domain=.{apex}` (e.g
 - Selected list rows: `--fg-4` fill, not accent wash.
 - No monospace / tabular-nums in chrome counts.
 - Destructive icons: `--accent-3`; in-progress: `--accent-2`; Settings disconnect: grayscale.
+- Lock glass chrome to a pole: wrap in `data-force-theme="dark"` / `"light"` (see `tokens.css`).

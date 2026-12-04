@@ -396,3 +396,151 @@
 		/* --scrim: keep each theme’s desktop ink/bg recipe - no mobile --bg wash */
 	}
 }
+
+/*
+ * Force theme on a subtree
+ * ------------------------
+ * Wrap chrome in [data-force-theme='dark'] / .theme-dark (or light / .theme-light)
+ * to lock glass controls to that pole’s literal token values. Independent of page
+ * :root theme and .on-media inheritance — uses raw poles (#121212 / #f8f8f8), not
+ * var(--fg)/var(--bg) chains that can still resolve to the site theme.
+ *
+ * Example: pub-modal close → <span data-force-theme="dark">…ChromeActionButton…</span>
+ */
+[data-force-theme='dark'],
+.theme-dark {
+	/* Poles = dark-raw canvas + bg-raw ink (literals — do not reference --*-raw here) */
+	--bg: #121212;
+	--fg: #f8f8f8;
+	--fg-83: color-mix(in srgb, #f8f8f8 83%, transparent);
+	--fg-66: color-mix(in srgb, #f8f8f8 66%, transparent);
+	--fg-33: color-mix(in srgb, #f8f8f8 33%, transparent);
+	--fg-16: color-mix(in srgb, #f8f8f8 16%, transparent);
+	--fg-11: color-mix(in srgb, #f8f8f8 12%, transparent);
+	--fg-8: color-mix(in srgb, #f8f8f8 8%, transparent);
+	--fg-4: color-mix(in srgb, #f8f8f8 4%, transparent);
+	--ink: #f8f8f8;
+	--ink83: color-mix(in srgb, #f8f8f8 83%, transparent);
+	--ink66: color-mix(in srgb, #f8f8f8 66%, transparent);
+	--ink33: color-mix(in srgb, #f8f8f8 33%, transparent);
+	--hairline: color-mix(in srgb, #f8f8f8 12%, transparent);
+	--surface: #161616;
+	--lift: color-mix(in srgb, #f8f8f8 6%, #121212);
+	--glass-fill: color-mix(in srgb, #f8f8f8 6%, #121212);
+	--glass: color-mix(in srgb, color-mix(in srgb, #f8f8f8 6%, #121212) 66%, transparent);
+	--glass-panel: color-mix(
+		in srgb,
+		color-mix(in srgb, #f8f8f8 5%, #121212) 92%,
+		transparent
+	);
+	--glass-blur: 22px;
+	--glass-border: color-mix(in srgb, #f8f8f8 12%, transparent);
+	--glass-cta-fill: color-mix(in srgb, #f8f8f8 10%, transparent);
+	--glass-btn-fill: color-mix(in srgb, #f8f8f8 10%, transparent);
+	--glass-shine: linear-gradient(
+		135deg,
+		color-mix(in srgb, #f8f8f8 42%, transparent) 0%,
+		color-mix(in srgb, #f8f8f8 12%, transparent) 38%,
+		color-mix(in srgb, #f8f8f8 8%, transparent) 55%,
+		color-mix(in srgb, #f8f8f8 28%, transparent) 100%
+	);
+	--composer-bg: color-mix(
+		in srgb,
+		color-mix(in srgb, color-mix(in srgb, #f8f8f8 9%, #121212) 66%, transparent) 76%,
+		transparent
+	);
+	--popover: color-mix(
+		in srgb,
+		color-mix(in srgb, #f8f8f8 5%, #121212) 92%,
+		transparent
+	);
+	--modal-bg: color-mix(
+		in srgb,
+		color-mix(in srgb, #f8f8f8 5%, #121212) 92%,
+		transparent
+	);
+	--nav-selected: color-mix(in srgb, color-mix(in srgb, #f8f8f8 6%, #121212) 66%, transparent);
+	--bubble-bg: color-mix(in srgb, #f8f8f8 12%, transparent);
+	--shell: #090909;
+	--shell-border: color-mix(in srgb, #f8f8f8 12%, transparent);
+	--scrim: color-mix(in srgb, #121212 72%, transparent);
+	--white: #f8f8f8;
+	--white83: color-mix(in srgb, #f8f8f8 83%, transparent);
+	--white66: color-mix(in srgb, #f8f8f8 66%, transparent);
+	--white33: color-mix(in srgb, #f8f8f8 33%, transparent);
+	--white16: color-mix(in srgb, #f8f8f8 16%, transparent);
+	--white11: color-mix(in srgb, #f8f8f8 12%, transparent);
+	--white8: color-mix(in srgb, #f8f8f8 8%, transparent);
+	--white4: color-mix(in srgb, #f8f8f8 4%, transparent);
+	--black: #121212;
+	color-scheme: dark;
+}
+
+[data-force-theme='light'],
+.theme-light {
+	/* Poles = bg-raw canvas + fg-raw ink (literals) */
+	--bg: #f8f8f8;
+	--fg: #000000;
+	--fg-83: color-mix(in srgb, #000000 83%, transparent);
+	--fg-66: color-mix(in srgb, #000000 75%, transparent);
+	--fg-33: color-mix(in srgb, #000000 50%, transparent);
+	--fg-16: color-mix(in srgb, #000000 30%, transparent);
+	--fg-11: color-mix(in srgb, #000000 14%, transparent);
+	--fg-8: color-mix(in srgb, #000000 10%, transparent);
+	--fg-4: color-mix(in srgb, #000000 6%, transparent);
+	--ink: #000000;
+	--ink83: color-mix(in srgb, #000000 83%, transparent);
+	--ink66: color-mix(in srgb, #000000 75%, transparent);
+	--ink33: color-mix(in srgb, #000000 50%, transparent);
+	--hairline: color-mix(in srgb, #000000 14%, transparent);
+	--surface: color-mix(in srgb, #000000 5%, #f8f8f8);
+	--lift: color-mix(in srgb, #ffffff 10%, #f8f8f8);
+	--glass-fill: color-mix(in srgb, #ffffff 10%, #f8f8f8);
+	--glass-panel: color-mix(
+		in srgb,
+		color-mix(in srgb, #ffffff 8%, #f8f8f8) 92%,
+		transparent
+	);
+	--glass-blur: 22px;
+	--glass-border: color-mix(in srgb, #000000 12%, transparent);
+	--glass-cta-fill: color-mix(in srgb, #ffffff 80%, #f8f8f8);
+	--glass-btn-fill: color-mix(in srgb, #ffffff 70%, #f8f8f8);
+	--glass: color-mix(in srgb, color-mix(in srgb, #ffffff 80%, #f8f8f8) 90%, transparent);
+	--glass-shine: linear-gradient(
+		135deg,
+		color-mix(in srgb, #ffffff 70%, #f8f8f8) 0%,
+		color-mix(in srgb, #000000 26%, #f8f8f8) 34%,
+		color-mix(in srgb, #000000 16%, #f8f8f8) 58%,
+		color-mix(in srgb, #ffffff 52%, #f8f8f8) 100%
+	);
+	--composer-bg: color-mix(
+		in srgb,
+		color-mix(in srgb, color-mix(in srgb, #000000 11%, #f8f8f8) 66%, transparent) 76%,
+		transparent
+	);
+	--popover: color-mix(
+		in srgb,
+		color-mix(in srgb, #ffffff 8%, #f8f8f8) 92%,
+		transparent
+	);
+	--modal-bg: color-mix(
+		in srgb,
+		color-mix(in srgb, #ffffff 8%, #f8f8f8) 92%,
+		transparent
+	);
+	--nav-selected: color-mix(in srgb, color-mix(in srgb, #ffffff 80%, #f8f8f8) 90%, transparent);
+	--bubble-bg: color-mix(in srgb, #000000 9%, #f8f8f8);
+	--shell: color-mix(in srgb, #000000 5.5%, #f8f8f8);
+	--shell-border: color-mix(in srgb, #000000 14%, transparent);
+	--scrim: color-mix(in srgb, #000000 42%, transparent);
+	--white: #000000;
+	--white83: color-mix(in srgb, #000000 83%, transparent);
+	--white66: color-mix(in srgb, #000000 75%, transparent);
+	--white33: color-mix(in srgb, #000000 50%, transparent);
+	--white16: color-mix(in srgb, #000000 30%, transparent);
+	--white11: color-mix(in srgb, #000000 14%, transparent);
+	--white8: color-mix(in srgb, #000000 10%, transparent);
+	--white4: color-mix(in srgb, #000000 6%, transparent);
+	--black: #f8f8f8;
+	color-scheme: light;
+}
