@@ -366,7 +366,6 @@
 		/* Glass/lift stay on workspace --bg (same recipe as desktop) */
 		--float-panel-bg: color-mix(in srgb, #ffffff 11%, transparent);
 		--float-trigger-on: color-mix(in srgb, #ffffff 11%, transparent);
-		/* Modal/sheet scrim = page (--bg), not nav drawer (--shell) */
-		--scrim: color-mix(in srgb, var(--bg) 92%, transparent);
+		/* --scrim: keep each theme’s desktop ink/bg recipe — no mobile --bg wash */
 	}
 }
