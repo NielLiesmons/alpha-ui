@@ -6,7 +6,6 @@
 	 */
 	import FloatPanel from './FloatPanel.svelte';
 	import ChevronRight from './icons/ChevronRight.svelte';
-	import Check from './icons/Check.svelte';
 
 	/**
 	 * @typedef {{
@@ -83,11 +82,6 @@
 					<span class="alpha-popover-label">{item.label}</span>
 					{#if item.hint}
 						<span class="alpha-popover-hint">{item.hint}</span>
-					{/if}
-					{#if item.active}
-						<span class="alpha-popover-check" aria-hidden="true">
-							<Check />
-						</span>
 					{/if}
 				</button>
 			{/each}
