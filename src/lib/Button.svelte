@@ -130,7 +130,7 @@
 	}
 
 	.alpha-btn.glass {
-		/* Secondary glass - --glass-btn-fill (light = white-ish; dark = quiet fg wash) */
+		/* Secondary glass - --glass-btn-fill (quiet wash both themes; CTA uses --glass-cta-fill) */
 		--btn-glass-fill: var(
 			--glass-btn-fill,
 			color-mix(in srgb, var(--fg, var(--ink)) 10%, transparent)
