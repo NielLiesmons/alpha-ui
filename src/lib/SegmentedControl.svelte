@@ -167,8 +167,12 @@
 
 	.seg-btn.on {
 		color: var(--fg, var(--ink));
+		/* White selected chip (--nav-selected); default --glass stays light-gray frost */
 		background:
-			linear-gradient(var(--glass, var(--popover, transparent)), var(--glass, var(--popover, transparent)))
+			linear-gradient(
+					var(--nav-selected, var(--glass, var(--popover, transparent))),
+					var(--nav-selected, var(--glass, var(--popover, transparent)))
+				)
 				padding-box,
 			var(--glass-shine) border-box;
 		backdrop-filter: blur(var(--glass-blur, 22px));
