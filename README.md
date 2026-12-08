@@ -21,9 +21,10 @@ Alpha = private Drive + Mail + Chat on your domain. This package owns **chrome o
 Vite: `ssr: { noExternal: ['@alpha/ui'] }`.
 
 ```css
-@import '@alpha/ui/tokens.css';
+@import '@alpha/ui/tokens.css'; /* includes popover, scrollbars, content-edge-fade */
 @import '@alpha/ui/popover.css';
 @import '@alpha/ui/scrollbars.css'; /* mobile: hide scrollbars; opt-in `.show-scrollbar` */
+@import '@alpha/ui/content-edge-fade.css'; /* bottom content veil — also via tokens */
 ```
 
 Override Space brand knobs (`--accent`, fonts) on `<html>` - don’t fork token values in app `:root`. See `alpha-docs/ADR-shared-design-system.md`.
@@ -40,6 +41,7 @@ Override Space brand knobs (`--accent`, fonts) on `<html>` - don’t fork token 
 | `Button.svelte` / `PrimaryButton.svelte` / `GlassButton.svelte` | CTAs |
 | `NavIcon` / `icons/*` | SVG SoT in `icons/*.svg` |
 | `scrollbars.css` | `data-h-scroll` = horizontal row beats page swipe |
+| `content-edge-fade.css` / `ContentBottomFade.svelte` | Default bottom content veil (mail / detail / pub modals); FABs sit on top |
 
 ## Session cookies
 
