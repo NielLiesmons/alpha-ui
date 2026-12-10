@@ -1,7 +1,9 @@
 <script>
 	/**
 	 * Shared top-bar glass action button (Team + Player + marketing overlays).
-	 * Desktop 28×28 radius 10px; mobile 44 round. Glass + --glass-shine.
+	 * Desktop 28×28 radius 10px; mobile 44 round.
+	 * Fill = `--glass` (66% of `--glass-fill` over transparent) + separate `--glass-shine`
+	 * specular hairline — do not paint an opaque underlay behind these.
 	 * Pass `round` to force the round hit target + large Close glyph at any breakpoint
 	 * (publication modals, etc.).
 	 * Pass `size="modal"` for modals / sheets / pub overlays - slightly under page
