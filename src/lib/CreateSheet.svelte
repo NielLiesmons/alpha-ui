@@ -14,6 +14,8 @@
 		open = false,
 		label = 'Create',
 		fullscreen = false,
+		/** ~80% viewport height (publication compose / site-modal scale). */
+		tall = false,
 		/** Enable drag-down dismiss on mobile (gesture only - no handle UI) */
 		dragDismiss = true,
 		/** @deprecated Ignored - creation sheets use content chrome, not a topbar row */
@@ -68,6 +70,7 @@
 		<div
 			class="sheet"
 			class:fullscreen
+			class:tall
 			transition:sheetSlide
 			use:dragDismissAction={{
 				onclose: close,
@@ -150,6 +153,13 @@
 		-webkit-backdrop-filter: none;
 	}
 
+	/* Publication compose — ~80% of the visual viewport (site pub-modal scale). */
+	.sheet.tall:not(.fullscreen) {
+		height: min(80%, calc(var(--app-height, 100dvh) * 0.8));
+		max-height: min(80%, calc(var(--app-height, 100dvh) * 0.8), 880px);
+		min-height: min(80%, calc(var(--app-height, 100dvh) * 0.8));
+	}
+
 	.sheet.fullscreen .sheet-inner {
 		overflow: hidden;
 		border-radius: 0;
@@ -187,6 +197,14 @@
 			border-bottom: 1px solid var(--glass-border);
 			padding: 0 0 16px;
 			overflow: hidden;
+		}
+
+		.sheet.tall:not(.fullscreen) {
+			width: min(720px, calc(100vw - 7.5rem));
+			max-width: min(720px, calc(100vw - 7.5rem));
+			height: min(80svh, 880px);
+			max-height: min(80svh, 880px);
+			min-height: min(80svh, 880px);
 		}
 
 		.sheet-inner {
